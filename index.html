@@ -4,10 +4,12 @@
 <style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;text-align:center}a.b{display:inline-block;margin-top:16px;padding:12px 22px;background:#d97757;color:#fff;border-radius:10px;text-decoration:none}</style></head>
 <body><div><p id="t">Відкриваю застосунок Claude…</p><a id="a" class="b" href="#" hidden>Відкрити в браузері</a></div>
 <script>
-// Адреса: open.html?p=chan_XXXX  (лише chan_ і літери/цифри)
+// Адреса: ?p=chan_XXXX (проєкт) або ?p=trig_XXXX (заплановане завдання)
 var id=new URLSearchParams(location.search).get("p")||"";
-if(/^chan_[A-Za-z0-9]{10,40}$/.test(id)){
-  var web="https://claude.ai/code/project/"+id, app="claude://claude.ai/code/project/"+id;
+var m=/^(chan|trig)_[A-Za-z0-9]{10,40}$/.test(id);
+if(m){
+  var path=id.indexOf("trig_")===0?"scheduled-task/":"code/project/";
+  var web="https://claude.ai/"+path+id, app="claude://claude.ai/"+path+id;
   var a=document.getElementById("a"); a.href=web;
   location.href=app;
   setTimeout(function(){a.hidden=false;document.getElementById("t").textContent="Якщо застосунок не відкрився:";},1500);
